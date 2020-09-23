@@ -1,1 +1,1 @@
-Welcome to the go-elasticsearch wiki!
+* [How to make a release](https://github.com/elastic/go-elasticsearch/wiki/How-to-make-a-release)
