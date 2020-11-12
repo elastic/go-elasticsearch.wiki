@@ -14,20 +14,26 @@ During a feature-freeze phase, a new branch is created from the corresponding ve
 
 ## Generating the Go API
 
-The Go API is generated from the common specification. The important thing is to generate from the correct version of the specification.
+The Go API is generated from the [Rest API specification](https://github.com/elastic/elasticsearch/tree/master/rest-api-spec). The important thing is to generate from the correct version of the specification.
 
-You need to clone the <https://github.com/elastic/elasticsearch> repository locally, so you can check out a specific revision of the code.
+Clone the <https://github.com/elastic/elasticsearch> repository locally in `./tmp/elasticsearch`, so you can check out a specific revision of the code.
 
-First, launch the cluster with the following command:
+By default a snapshot of the current branch will be used. If needed, choose the specific version you want to generate APIs for by setting the `version` environment variable, e.g. `export version="elasticsearch:7.10.0"`
+
+Launch the cluster with the following command:
 
 ```bash
 $ make cluster-clean cluster-update cluster
 ```
 
-Then, fetch the build hash from the cluster:
+Fetch the build hash from the cluster:
 
 ```bash
+# For Elasticsearch
+$ curl -ks -u elastic:elastic https://localhost:9200 | jq -r '.version.build_hash'
+# For Elasticsearch-oss
 $ curl -s http://localhost:9200 | jq -r '.version.build_hash'
+
 # => 152ee3aca4d6f47637ff9062f6a064349026ed8c
 ```
 
@@ -64,7 +70,7 @@ git push
 In order to create a new release, you have to update the version in the `internal/version/version.go` file. Use the Make command for that:
 
 ```bash
-make release version=7.10
+make release version=7.10.0
 ```
 
 The command will print the instructions for pushing the resulting tags to Github.
